@@ -29,9 +29,16 @@ static class Program
         }
         var show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\FastFind.Show");
         var app = new Application();
+        Theme.Init();
         var win = new MainWindow();
         new Thread(() => { while (show.WaitOne()) app.Dispatcher.BeginInvoke(Tray.Show); }) { IsBackground = true }.Start();
-        app.Run(win);
+        if (args.Contains("--tray"))   // Windows 시작 시 자동 실행: 창 없이 트레이로만 시작
+        {
+            app.ShutdownMode = ShutdownMode.OnExplicitShutdown;   // 창이 한 번도 안 뜬 채로도 종료 규칙이 꼬이지 않게
+            app.MainWindow = win;
+            app.Run();
+        }
+        else app.Run(win);
         return 0;
     }
 

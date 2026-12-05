@@ -12,6 +12,7 @@
     <TieredPGO>false</TieredPGO>
     <TieredCompilation>false</TieredCompilation>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>   <!-- ThemeMode(Fluent 다크 테마)는 .NET 10에서도 experimental 표시 -->
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="app.ico"/>

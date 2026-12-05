@@ -28,6 +28,7 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        ThemeMode = Theme.Mode;   // 새 창도 현재 테마로
         InitializeComponent();
         if (!Tray.Active) { isMain = true; Tray.Init(this); }
         changed = () => Dispatcher.BeginInvoke(Search);   // 인덱싱이 진행될 때마다 재검색
@@ -437,6 +438,22 @@ public partial class MainWindow : Window
     #endregion
 
     #region Tools & Help
+
+    /// <summary>메뉴가 열릴 때 체크 상태를 현재 값으로 맞춘다 (다른 창에서 바꿨을 수 있음, 예약 작업 조회는 Tools를 열 때만).</summary>
+    void OnMenuOpened(object s, RoutedEventArgs e)
+    {
+        MDark.IsChecked = Theme.Dark;
+        if (e.OriginalSource == MTools) MAuto.IsChecked = Startup.Enabled;
+    }
+
+    void OnDark(object s, RoutedEventArgs e) => Theme.Set(MDark.IsChecked == true);
+
+    /// <summary>Windows 시작 시 자동 실행 켜기/끄기.</summary>
+    void OnAuto(object s, RoutedEventArgs e)
+    {
+        try { Startup.Set(MAuto.IsChecked == true); }
+        catch (Exception ex) { MAuto.IsChecked = Startup.Enabled; Status.Text = ex.Message; }
+    }
 
     /// <summary>인덱스를 처음부터 다시 만들기 위해 앱을 재시작한다.</summary>
     void OnRebuild(object s, RoutedEventArgs e)
